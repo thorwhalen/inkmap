@@ -312,13 +312,22 @@ def _retry_at_full_resolution(
         first_hit=first_hit,
     )
     shift = np.array([[1.0, 0.0, x0], [0.0, 1.0, y0], [0.0, 0.0, 1.0]])
-    # Either way round is enough here: a coarse barcode quad may cover a strip of the bars
-    # only, off the centre of the full one.
+    def _is_same_mark(candidate):
+        # Of one locator, either way round is enough: a coarse barcode quad may cover a
+        # strip of the bars only, off the centre of the full one. Of two locators, it may
+        # be a code on a card.
+        return _duplicate(candidate, [placement]) or (
+            candidate.locator == placement.locator
+            and (
+                _holds_centre_of(candidate, placement)
+                or _holds_centre_of(placement, candidate)
+            )
+        )
+
     same_mark = [
         candidate
         for candidate in (_mapped(p, shift, locate_scale=1.0) for p in found)
-        if _holds_centre_of(candidate, placement)
-        or _holds_centre_of(placement, candidate)
+        if _is_same_mark(candidate)
     ]
     if not same_mark:
         return None

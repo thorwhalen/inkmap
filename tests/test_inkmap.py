@@ -12,6 +12,8 @@ is that they go through one pipeline.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import cv2
 import numpy as np
 import pytest
@@ -654,7 +656,6 @@ def test_full_res_retry_recovers_a_payload_the_coarse_pass_missed():
     """A decoder that needs >= 6 px per module: it locates the coarse codes (5 px per
     module after downscaling, above the undersampling floor) but cannot decode them,
     and decodes them at full resolution."""
-    from dataclasses import replace
 
     def needs_six_px_per_module(bgr, gray):
         return [
@@ -679,6 +680,45 @@ def test_full_res_retry_recovers_a_payload_the_coarse_pass_missed():
         assert placement.metadata["locate_scale"] == 1.0
         # zxing is not exactly translation-invariant: a crop can move a corner by 1 px
         assert np.abs(placement.quad - target.quad).max() <= 1.0
+
+
+def _box_locator(name, darker_than, *, payload=None, coarse_part=1.0):
+    """Finds the box around the pixels ``darker_than`` a level, if it is whole; in an
+    image of the coarse size, only its lower part, and no payload."""
+
+    def locator(bgr, gray):
+        ys, xs = np.nonzero(gray < darker_than)
+        if not len(xs) or 0 in (xs.min(), ys.min()):
+            return []
+        x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+        is_coarse = gray.shape == (150, 300)
+        if is_coarse:
+            y0 = y1 - coarse_part * (y1 - y0)
+        quad = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+        placement = inkmap.place(synth.qr_model(), quad, locator=name)
+        return [replace(placement, payload=None if is_coarse else payload)]
+
+    return locator
+
+
+def test_full_res_retry_of_a_barcode_seen_in_part():
+    """The coarse quad is a strip of the bars, off the centre of the whole."""
+    page = np.full((300, 600), 255, np.uint8)
+    page[100:180, 100:500] = 0
+    bgr = cv2.cvtColor(page, cv2.COLOR_GRAY2BGR)
+    bars = _box_locator("bars", 50, payload="A", coarse_part=0.25)
+    (found,) = inkmap.locate(bgr, page, locators=[bars], scale=0.5)
+    assert found.payload == "A" and np.ptp(found.quad[:, 1]) == 79
+
+
+def test_full_res_retry_keeps_a_card_with_a_code_on_it():
+    page = np.full((300, 600), 255, np.uint8)
+    page[50:250, 100:500] = 150  # the card
+    page[80:140, 120:180] = 0  # the code
+    bgr = cv2.cvtColor(page, cv2.COLOR_GRAY2BGR)
+    locators = [_box_locator("card", 200), _box_locator("code", 50, payload="A")]
+    found = inkmap.locate(bgr, page, locators=locators, scale=0.5)
+    assert [(p.locator, p.payload) for p in found] == [("card", None), ("code", "A")]
 
 
 def test_full_res_retry_on_a_code_too_small_to_decode_coarsely():
