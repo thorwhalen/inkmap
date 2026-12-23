@@ -12,6 +12,8 @@ is that they go through one pipeline.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import cv2
 import numpy as np
 import pytest
@@ -654,7 +656,6 @@ def test_full_res_retry_recovers_a_payload_the_coarse_pass_missed():
     """A decoder that needs >= 6 px per module: it locates the coarse codes (5 px per
     module after downscaling, above the undersampling floor) but cannot decode them,
     and decodes them at full resolution."""
-    from dataclasses import replace
 
     def needs_six_px_per_module(bgr, gray):
         return [
@@ -679,6 +680,45 @@ def test_full_res_retry_recovers_a_payload_the_coarse_pass_missed():
         assert placement.metadata["locate_scale"] == 1.0
         # zxing is not exactly translation-invariant: a crop can move a corner by 1 px
         assert np.abs(placement.quad - target.quad).max() <= 1.0
+
+
+def _box_locator(name, darker_than, *, payload=None, coarse_part=1.0):
+    """Finds the box around the pixels ``darker_than`` a level, if it is whole; in an
+    image of the coarse size, only its lower part, and no payload."""
+
+    def locator(bgr, gray):
+        ys, xs = np.nonzero(gray < darker_than)
+        if not len(xs) or 0 in (xs.min(), ys.min()):
+            return []
+        x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+        is_coarse = gray.shape == (150, 300)
+        if is_coarse:
+            y0 = y1 - coarse_part * (y1 - y0)
+        quad = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+        placement = inkmap.place(synth.qr_model(), quad, locator=name)
+        return [replace(placement, payload=None if is_coarse else payload)]
+
+    return locator
+
+
+def test_full_res_retry_of_a_barcode_seen_in_part():
+    """The coarse quad is a strip of the bars, off the centre of the whole."""
+    page = np.full((300, 600), 255, np.uint8)
+    page[100:180, 100:500] = 0
+    bgr = cv2.cvtColor(page, cv2.COLOR_GRAY2BGR)
+    bars = _box_locator("bars", 50, payload="A", coarse_part=0.25)
+    (found,) = inkmap.locate(bgr, page, locators=[bars], scale=0.5)
+    assert found.payload == "A" and np.ptp(found.quad[:, 1]) == 79
+
+
+def test_full_res_retry_keeps_a_card_with_a_code_on_it():
+    page = np.full((300, 600), 255, np.uint8)
+    page[50:250, 100:500] = 150  # the card
+    page[80:140, 120:180] = 0  # the code
+    bgr = cv2.cvtColor(page, cv2.COLOR_GRAY2BGR)
+    locators = [_box_locator("card", 200), _box_locator("code", 50, payload="A")]
+    found = inkmap.locate(bgr, page, locators=locators, scale=0.5)
+    assert [(p.locator, p.payload) for p in found] == [("card", None), ("code", "A")]
 
 
 def test_full_res_retry_on_a_code_too_small_to_decode_coarsely():
@@ -835,3 +875,105 @@ def test_locate_is_the_package_and_callable_as_the_cascade():
     scene = synth.render(rng=0)
     bgr = cv2.cvtColor(scene.image, cv2.COLOR_GRAY2BGR)
     assert len(inkmap.locate(bgr, scene.image)) == len(locate.locate(bgr, scene.image)) > 0
+
+
+# --------------------------------------------------------------------------- #
+# Image arguments, neighbouring marks, observed coverage
+# --------------------------------------------------------------------------- #
+
+
+def test_measure_takes_a_path_like_find(qr_scene, tmp_path):
+    path = tmp_path / "photo.png"
+    cv2.imwrite(str(path), qr_scene.image)
+    ink = inkmap.find(path)
+    expected = inkmap.measure(cv2.imread(str(path)), ink)
+    for image in (path, str(path)):
+        assert inkmap.measure(image, ink) == expected
+    with pytest.raises(FileNotFoundError, match="missing.png"):
+        inkmap.measure(tmp_path / "missing.png", ink)
+
+
+def test_measure_keeps_the_precision_of_an_array(qr_scene):
+    ink = inkmap.find(qr_scene.image)
+    fractions = qr_scene.image.astype(np.float64) / 255.0 + 1e-9
+    result = inkmap.measure(fractions, ink, linearize=False)
+    mask = inkmap.measurement_mask(ink)
+    assert result.foreground_mean == pytest.approx(fractions[mask].mean(), rel=1e-6)
+
+
+def test_overlays_take_a_path_and_leave_an_array_alone(qr_scene, tmp_path):
+    from inkmap import viz
+
+    path = tmp_path / "photo.png"
+    cv2.imwrite(str(path), qr_scene.image)
+    bgr = cv2.imread(str(path))
+    before = bgr.copy()
+    ink = inkmap.find(bgr)
+    assert np.array_equal(viz.overlay(path, ink), viz.overlay(bgr, ink, draw_grid=False))
+    viz.overlay(bgr, ink, draw_grid=True)
+    viz.panel(bgr, ink)
+    assert np.array_equal(bgr, before)
+
+
+def _wide_mark(top, *, left=100, width=400, height=80, name="wide"):
+    """A placement the shape of a linear barcode, its top-left corner at (left, top)."""
+    right, bottom = left + width, top + height
+    quad = [[left, top], [right, top], [right, bottom], [left, bottom]]
+    return inkmap.place(_bars_model(), quad, locator=name)
+
+
+def test_marks_printed_one_above_the_other_are_all_kept():
+    image = np.zeros((600, 700), np.uint8)
+    bgr = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
+    codes = [_wide_mark(top) for top in (50, 170, 290)]
+    square = inkmap.place(synth.qr_model(), [[200, 400], [350, 400], [350, 550], [200, 550]])
+    found = inkmap.locate(bgr, image, locators=[lambda *_: [square, *codes]])
+    assert found == [square, *codes]
+
+
+def test_a_mark_two_locators_find_is_kept_once():
+    image = np.zeros((600, 700), np.uint8)
+    bgr = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
+    first, again = _wide_mark(50), _wide_mark(56, left=93, height=70)
+    found = inkmap.locate(bgr, image, locators=[lambda *_: [first], lambda *_: [again]])
+    assert found == [first]
+
+
+def test_stacked_barcodes_are_both_found_at_every_scale():
+    zxingcpp = pytest.importorskip("zxingcpp")
+    if not hasattr(zxingcpp, "create_barcode"):
+        pytest.skip("this zxing-cpp cannot draw a barcode")
+
+    page = np.full((280, 700), 255, np.uint8)
+    for top, text in ((60, "ABC-1234567"), (150, "XYZ-7654321")):
+        code = zxingcpp.create_barcode(text, zxingcpp.BarcodeFormat.Code128)
+        drawn = np.array(code.to_image(scale=2))
+        profile = drawn[drawn.shape[0] // 2]
+        dark = np.flatnonzero(profile < 128)
+        profile = profile[dark[0] : dark[-1] + 1]
+        page[top : top + 60, 100 : 100 + profile.size] = profile
+    bgr = cv2.cvtColor(page, cv2.COLOR_GRAY2BGR)
+    for scale in (None, 0.5):
+        found = inkmap.locate(bgr, page, scale=scale)
+        assert sorted(p.payload for p in found) == ["ABC-1234567", "XYZ-7654321"]
+
+
+@pytest.mark.parametrize("polarity", list(Polarity))
+def test_observed_coverage_ends_at_the_mark(polarity):
+    scene = synth.render(pixels_per_unit=8.0, size=400, rng=0)
+    paper = scene.image if scene.image.ndim == 2 else scene.image[..., 0]
+    table = np.pad(paper, 60, constant_values=20)  # darker than the ink
+    ink = inkmap.find(table, source="observed", polarity=polarity)
+    outside = ink.region == Region.OUTSIDE
+    assert outside[:60].all()
+    assert not ink.coverage[outside].any() and not ink.weight[outside].any()
+    assert ink.coverage[~outside].max() > 0.9
+
+
+def test_measuring_with_observed_coverage_leaves_the_table_out():
+    scene = synth.render(pixels_per_unit=8.0, size=400, rng=0)
+    paper = scene.image if scene.image.ndim == 2 else scene.image[..., 0]
+    table = np.pad(paper, 60, constant_values=5)
+    modelled = inkmap.measure(table, inkmap.find(table))
+    observed = inkmap.measure(table, inkmap.find(table, source="observed"))
+    assert observed.foreground_mean == pytest.approx(modelled.foreground_mean, rel=0.1)

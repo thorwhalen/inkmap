@@ -37,6 +37,7 @@ import cv2
 import numpy as np
 
 from . import config
+from ._image import as_bgr
 from .types import InkMap
 
 __all__ = [
@@ -269,7 +270,7 @@ class Measurement:
 
 
 def measure(
-    image: np.ndarray,
+    image,
     ink_map: InkMap,
     *,
     linearize: bool = True,
@@ -279,9 +280,10 @@ def measure(
 ) -> Measurement:
     """Aggregate ``image`` over the safe foreground and background pixels of ``ink_map``.
 
-    ``image`` need not be the one the mark was located in: any frame registered to it
-    works, which is the usual way to measure a different exposure, channel or modality
-    using geometry established once on the sharpest frame.
+    ``image`` is a path or an array (a float one with ``linearize=False``). It need not
+    be the one the mark was located in: any frame registered to it works, which is the
+    usual way to measure a different exposure, channel or modality using geometry
+    established once on the sharpest frame.
 
     ``linearize`` undoes sRGB encoding first -- leave it on for anything from a normal
     camera pipeline, off for already-linear data. ``flatten`` divides out a fitted
@@ -289,7 +291,8 @@ def measure(
     they diverge exactly where something is wrong, which makes the pair a free
     diagnostic.
     """
-    data = image
+    # An array is taken as it is, so that a float or 16-bit frame keeps its precision.
+    data = image if isinstance(image, np.ndarray) else as_bgr(image)
     if data.ndim == 3:
         data = cv2.cvtColor(data, cv2.COLOR_BGR2GRAY)
     if data.shape[:2] != ink_map.coverage.shape[:2]:

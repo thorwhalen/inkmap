@@ -312,10 +312,23 @@ def _retry_at_full_resolution(
         first_hit=first_hit,
     )
     shift = np.array([[1.0, 0.0, x0], [0.0, 1.0, y0], [0.0, 0.0, 1.0]])
+
+    def _is_same_mark(candidate):
+        # Of one locator, either way round is enough: a coarse barcode quad may cover a
+        # strip of the bars only, off the centre of the full one. Of two locators, it may
+        # be a code on a card.
+        return _duplicate(candidate, [placement]) or (
+            candidate.locator == placement.locator
+            and (
+                _holds_centre_of(candidate, placement)
+                or _holds_centre_of(placement, candidate)
+            )
+        )
+
     same_mark = [
         candidate
         for candidate in (_mapped(p, shift, locate_scale=1.0) for p in found)
-        if _duplicate(candidate, [placement])
+        if _is_same_mark(candidate)
     ]
     if not same_mark:
         return None
@@ -329,12 +342,18 @@ def _retry_at_full_resolution(
     )
 
 
+def _holds_centre_of(placement: Placement, other: Placement) -> bool:
+    """Whether the centre of ``other`` lies in the quad of ``placement``."""
+    x, y = other.quad.mean(axis=0)
+    contour = np.asarray(placement.quad, dtype=np.float32)
+    return cv2.pointPolygonTest(contour, (float(x), float(y)), False) >= 0
+
+
 def _duplicate(candidate: Placement, existing: Iterable[Placement]) -> bool:
-    """Two placements are the same mark if their centres are within half a span."""
-    c = candidate.quad.mean(axis=0)
-    span = float(np.linalg.norm(candidate.quad[2] - candidate.quad[0]))
+    """Two placements are the same mark if the centre of each lies in the other's quad."""
+
     return any(
-        float(np.linalg.norm(other.quad.mean(axis=0) - c)) < span * 0.5
+        _holds_centre_of(candidate, other) and _holds_centre_of(other, candidate)
         for other in existing
     )
 
