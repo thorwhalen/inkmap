@@ -62,6 +62,7 @@ import cv2
 import numpy as np
 
 from .. import config, geometry
+from .._image import as_bgr
 from ..models import PolygonModel
 from ..types import Placement
 from .marks import _clockwise_from_top_left, _fit_quad
@@ -187,9 +188,7 @@ def locate_patch(
     shaded paper. A failed verdict on a leaked region is retried at a tighter
     threshold.
     """
-    from .. import _as_bgr  # the facade's image coercion; lazy, as it imports us
-
-    bgr = _as_bgr(image)
+    bgr = as_bgr(image)
     if bgr.dtype != np.uint8:
         raise ValueError(f"locate_patch takes an 8-bit image, got {bgr.dtype}")
     h, w = bgr.shape[:2]

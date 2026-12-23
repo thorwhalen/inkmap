@@ -62,6 +62,7 @@ from .locate import (
     place,
     validated_scale,
 )
+from ._image import as_bgr
 from .models import Model
 from .photometry import (
     Measurability,
@@ -124,20 +125,6 @@ __all__ = [
 ]
 
 
-def _as_bgr(image) -> np.ndarray:
-    """Accept a path, a grayscale array, or a BGR/BGRA array; return BGR uint8."""
-    if not isinstance(image, np.ndarray):
-        img = cv2.imread(str(image), cv2.IMREAD_COLOR)
-        if img is None:
-            raise FileNotFoundError(f"could not read image: {image}")
-        return img
-    if image.ndim == 2:
-        return cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
-    if image.shape[2] == 4:
-        return cv2.cvtColor(image, cv2.COLOR_BGRA2BGR)
-    return image
-
-
 def analyze(
     image,
     placements,
@@ -155,7 +142,7 @@ def analyze(
     :func:`place`, from your own detector, from a previous run -- gets exactly the same
     treatment.
     """
-    bgr = _as_bgr(image)
+    bgr = as_bgr(image)
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
 
     out: list[InkMap] = []
@@ -229,7 +216,7 @@ def find_all(
     elif quad is not None:
         raise ValueError("quad= needs model=")
     else:
-        bgr = _as_bgr(image)
+        bgr = as_bgr(image)
         gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
         placements = locate.locate(bgr, gray, locators=locators, scale=locate_scale)
 
@@ -253,7 +240,7 @@ def foreground(image, **kwargs) -> np.ndarray:
     """
     ink = find(image, **kwargs)
     if ink is None:
-        return np.zeros(_as_bgr(image).shape[:2], dtype=np.float32)
+        return np.zeros(as_bgr(image).shape[:2], dtype=np.float32)
     return ink.coverage
 
 
@@ -297,5 +284,8 @@ def _coverage_for(
             cov = np.where(inside, 1.0 - cov, 0.0).astype(np.float32)
         return cov
     if source == "observed":
-        return observed_coverage(gray, placement, polarity=polarity)
+        # A photograph has dark pixels anywhere; only those of the mark are its foreground.
+        inside = _coverage._inside(placement, gray.shape[:2])
+        cov = observed_coverage(gray, placement, polarity=polarity)
+        return np.where(inside, cov, 0.0).astype(np.float32)
     raise ValueError(f"source must be 'modelled' or 'observed', got {source!r}")

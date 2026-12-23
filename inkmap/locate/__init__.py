@@ -330,11 +330,15 @@ def _retry_at_full_resolution(
 
 
 def _duplicate(candidate: Placement, existing: Iterable[Placement]) -> bool:
-    """Two placements are the same mark if their centres are within half a span."""
-    c = candidate.quad.mean(axis=0)
-    span = float(np.linalg.norm(candidate.quad[2] - candidate.quad[0]))
+    """Two placements are the same mark if the centre of each lies in the other's quad."""
+
+    def _holds_centre_of(placement: Placement, other: Placement) -> bool:
+        x, y = other.quad.mean(axis=0)
+        contour = np.asarray(placement.quad, dtype=np.float32)
+        return cv2.pointPolygonTest(contour, (float(x), float(y)), False) >= 0
+
     return any(
-        float(np.linalg.norm(other.quad.mean(axis=0) - c)) < span * 0.5
+        _holds_centre_of(candidate, other) and _holds_centre_of(other, candidate)
         for other in existing
     )
 

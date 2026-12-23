@@ -14,6 +14,7 @@ import cv2
 import numpy as np
 
 from . import geometry
+from ._image import as_bgr
 from .models import BarsModel, MatrixModel
 from .types import InkMap, Region
 
@@ -26,12 +27,6 @@ REGION_COLORS: dict[int, tuple[int, int, int]] = {
     Region.BACKGROUND: (200, 140, 60),
     Region.FOREGROUND: (60, 90, 230),
 }
-
-
-def _as_bgr(image: np.ndarray) -> np.ndarray:
-    if image.ndim == 2:
-        return cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
-    return image.copy()
 
 
 def colorize_regions(region: np.ndarray) -> np.ndarray:
@@ -62,7 +57,7 @@ def overlay(
     mis-fitted transform: if the lines do not sit on the mark's own boundaries, every
     downstream number is wrong no matter how clean the mask looks.
     """
-    base = _as_bgr(image)
+    base = as_bgr(image).copy()
     tint = colorize_regions(ink_map.region)
     mask = (ink_map.region != Region.OUTSIDE)[..., None]
     out = np.where(mask, cv2.addWeighted(base, 1 - alpha, tint, alpha, 0), base)
@@ -120,7 +115,7 @@ def panel(image: np.ndarray, ink_map: InkMap, *, crop: bool = True) -> np.ndarra
     fringe along every foreground boundary; weight should show that fringe eaten away,
     leaving only interiors. If weight is empty, the image cannot support a measurement.
     """
-    base = _as_bgr(image)
+    base = as_bgr(image).copy()
     panes = [
         base,
         overlay(image, ink_map),
