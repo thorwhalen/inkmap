@@ -98,7 +98,7 @@ corners are `quad`. `measure` averages the whole border, background
 and all, where `substrate` keeps only its paper-like pixels: on a thin
 paper border, measure with `substrate` instead.
 
-### inkmap.locate.patch.locate_patch(image, , seed='centre', seed_share=0.04, min_delta_e=4.0, max_delta_e=25.0, edge_margin_share=0.08, ring_share=(0.02, 0.06), min_area_share=0.01, min_rectangularity=0.85, min_substrate_px=50, min_substrate_lift=1.0, max_substrate_chroma=15.0, min_side_share=0.15, min_edge_step=3.0)
+### inkmap.locate.patch.locate_patch(image, `*`, seed='centre', seed_share=0.04, min_delta_e=4.0, max_delta_e=25.0, edge_margin_share=0.08, ring_share=(0.02, 0.06), min_area_share=0.01, min_rectangularity=0.85, min_substrate_px=50, min_substrate_lift=1.0, max_substrate_chroma=15.0, min_side_share=0.15, min_edge_step=3.0)
 
 The uniform patch at `seed`, and the ring of substrate just outside it.
 

@@ -75,7 +75,7 @@ Foreground over background; `nan` when the background reads zero.
 
 Contrast over the pooled standard deviation.
 
-### inkmap.photometry.illumination_field(image, ink_map, , degree=1)
+### inkmap.photometry.illumination_field(image, ink_map, `*`, degree=1)
 
 Fit a smooth illumination field across the mark from its background pixels.
 
@@ -89,7 +89,7 @@ Returns a field normalised to mean 1.0 over the mark; divide by it to flatten.
 * **Return type:**
   `ndarray`
 
-### inkmap.photometry.measurability(ink_map, , min_pixels=50)
+### inkmap.photometry.measurability(ink_map, `*`, min_pixels=50)
 
 Judge whether a foreground/background measurement can be trusted here.
 
@@ -99,13 +99,14 @@ up front and attached to every [`Measurement`](#inkmap.photometry.Measurement).
 * **Return type:**
   [`Measurability`](#inkmap.photometry.Measurability)
 
-### inkmap.photometry.measure(image, ink_map, , linearize=True, flatten=False, margin=None, robust=True)
+### inkmap.photometry.measure(image, ink_map, `*`, linearize=True, flatten=False, margin=None, robust=True)
 
 Aggregate `image` over the safe foreground and background pixels of `ink_map`.
 
-`image` need not be the one the mark was located in: any frame registered to it
-works, which is the usual way to measure a different exposure, channel or modality
-using geometry established once on the sharpest frame.
+`image` is a path or an array (a float one with `linearize=False`). It need not
+be the one the mark was located in: any frame registered to it works, which is the
+usual way to measure a different exposure, channel or modality using geometry
+established once on the sharpest frame.
 
 `linearize` undoes sRGB encoding first – leave it on for anything from a normal
 camera pipeline, off for already-linear data. `flatten` divides out a fitted
@@ -116,14 +117,14 @@ diagnostic.
 * **Return type:**
   [`Measurement`](#inkmap.photometry.Measurement)
 
-### inkmap.photometry.measurement_margin(blur_sigma, , sigmas=2.0)
+### inkmap.photometry.measurement_margin(blur_sigma, `*`, sigmas=2.0)
 
 Erosion radius in pixels for a given blur sigma. At least 1 px.
 
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### inkmap.photometry.measurement_mask(ink_map, , kind='foreground', purity=0.999, margin=None)
+### inkmap.photometry.measurement_mask(ink_map, `*`, kind='foreground', purity=0.999, margin=None)
 
 Pixels safe to measure: geometrically pure, then eroded clear of edges.
 

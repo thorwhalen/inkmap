@@ -116,7 +116,7 @@ inf
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### inkmap.locate.find_square_marks(gray, , min_side_px=8.0, max_side_share=0.1, polarity=Polarity.FOREGROUND_IS_DARK, dark_share=0.72, min_contrast=6.0, local_window_share=0.12)
+### inkmap.locate.find_square_marks(gray, `*`, min_side_px=8.0, max_side_share=0.1, polarity=Polarity.FOREGROUND_IS_DARK, dark_share=0.72, min_contrast=6.0, local_window_share=0.12)
 
 Every solid or nested square mark in `gray` (2-D, 0-255 scale), largest first.
 
@@ -138,7 +138,7 @@ them, by size, ring ratio and layout, is the caller’s.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`SquareMark`](inkmap.locate.marks.html.md#inkmap.locate.marks.SquareMark)]
 
-### inkmap.locate.locate(bgr, gray, , locators=('qr_zxing', 'qr_aruco', 'qr_opencv', 'barcode_zxing'), first_hit=False, scale=None, full_res_retry=True)
+### inkmap.locate.locate(bgr, gray, `*`, locators=('qr_zxing', 'qr_aruco', 'qr_opencv', 'barcode_zxing'), first_hit=False, scale=None, full_res_retry=True)
 
 Run locator strategies and merge their results, de-duplicating by position.
 
@@ -197,7 +197,7 @@ Locate linear barcodes with zxing-cpp and model their bar pattern.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Placement`](inkmap.types.html.md#inkmap.types.Placement)]
 
-### inkmap.locate.locate_patch(image, , seed='centre', seed_share=0.04, min_delta_e=4.0, max_delta_e=25.0, edge_margin_share=0.08, ring_share=(0.02, 0.06), min_area_share=0.01, min_rectangularity=0.85, min_substrate_px=50, min_substrate_lift=1.0, max_substrate_chroma=15.0, min_side_share=0.15, min_edge_step=3.0)
+### inkmap.locate.locate_patch(image, `*`, seed='centre', seed_share=0.04, min_delta_e=4.0, max_delta_e=25.0, edge_margin_share=0.08, ring_share=(0.02, 0.06), min_area_share=0.01, min_rectangularity=0.85, min_substrate_px=50, min_substrate_lift=1.0, max_substrate_chroma=15.0, min_side_share=0.15, min_edge_step=3.0)
 
 The uniform patch at `seed`, and the ring of substrate just outside it.
 
@@ -256,7 +256,7 @@ boundary (spanning exactly `N * scale`), not inclusive pixel indices.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Placement`](inkmap.types.html.md#inkmap.types.Placement)]
 
-### inkmap.locate.place(model, quad, , inclusive_pixel_corners=False, locator='manual', \*\*metadata)
+### inkmap.locate.place(model, quad, `*`, inclusive_pixel_corners=False, locator='manual', \*\*metadata)
 
 Place a model at a known quadrilateral – the universal escape hatch.
 

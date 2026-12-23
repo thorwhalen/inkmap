@@ -246,7 +246,7 @@ signal at 6 px per feature:</p>
 <p>Geometric purity is <em>not</em> sufficient: blur drags background signal into pixels entirely
 under foreground, and that contamination has a different footprint from partial
 coverage — so no coverage-based weighting removes it. Only spatial erosion does. See
-<a class="reference internal" href="#docs/validation.md"><span class="xref myst">docs/validation.md</span></a>.</p>
+<a class="reference external" href="https://github.com/thorwhalen/inkmap/blob/HEAD/docs/validation.md" rel="nofollow noopener"><span class="xref myst">docs/validation.md</span><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a>.</p>
 </section>
 <section id="terminology">
 <h2>Terminology<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#terminology" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#terminology'">¶</a></h2>
@@ -260,7 +260,7 @@ appearance-based name would mean the mark in one image and the substrate in the 
 </div>
 <p>The continuous value is <strong>coverage</strong>, after ISO 12647-2 <em>area coverage</em>. Full
 cross-field mapping to ISO/IEC 18004, 15415, DIBCO, printing, matting, remote sensing
-and medical-imaging vocabulary: <a class="reference internal" href="#docs/terminology.md"><span class="xref myst">docs/terminology.md</span></a>.</p>
+and medical-imaging vocabulary: <a class="reference external" href="https://github.com/thorwhalen/inkmap/blob/HEAD/docs/terminology.md" rel="nofollow noopener"><span class="xref myst">docs/terminology.md</span><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a>.</p>
 </section>
 <section id="how-it-works">
 <h2>How it works<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#how-it-works" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#how-it-works'">¶</a></h2>
@@ -336,7 +336,7 @@ contrast</strong> — so the contamination argument is not an artefact of synthe
 but a glyph model with the wrong font does not (IoU 0.17). Measured directly: with the
 correct font IoU is 0.997–1.000; with a wrong one, 0.46–0.80. For text, pass the actual
 font or take the shape from the image.</p>
-<p>📄 <strong><a class="reference internal" href="#docs/methods-and-results.md"><span class="xref myst">Methods and results</span></a></strong> (<a class="reference internal" href="#docs/methods-and-results.pdf"><span class="xref myst">PDF</span></a>)
+<p>📄 <strong><a class="reference external" href="https://github.com/thorwhalen/inkmap/blob/HEAD/docs/methods-and-results.md" rel="nofollow noopener"><span class="xref myst">Methods and results</span><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a></strong> (<a class="reference external" href="https://github.com/thorwhalen/inkmap/blob/HEAD/docs/methods-and-results.pdf" rel="nofollow noopener"><span class="xref myst">PDF</span><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a>)
 — the full write-up: approach, algorithms, every number, the datasets, the limits, and a
 barcode defect the evaluation caught and forced a fix for (round-trip 5% → 48%).</p>
 </section>
@@ -358,7 +358,7 @@ barcode defect the evaluation caught and forced a fix for (round-trip 5% → 48%
 </span><span id="line-8"><span class="n">bullseyes</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">marks</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">ring_error</span><span class="p">(</span><span class="n">BULLSEYE_RINGS</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.06</span><span class="p">]</span>
 </span></code></pre></div>
 </div>
-<p>Nested marks are told apart by their ring ratios (bullseye 0.64/0.32, QR finder 5/7 and 3/7), which perspective barely changes. Anything square is a candidate (a QR symbol’s data modules too), so which mark is which on your layout stays with you; marks over 10% of the frame need <code class="docutils literal notranslate"><span class="pre">max_side_share=</span></code>. On synthetic sheets at up to 15% corner perspective and blur ≤ 2 px, the worst centre error is 0.13 px (<a class="reference internal" href="#docs/validation.md#square-registration-marks"><span class="xref myst">validation</span></a>).</p>
+<p>Nested marks are told apart by their ring ratios (bullseye 0.64/0.32, QR finder 5/7 and 3/7), which perspective barely changes. Anything square is a candidate (a QR symbol’s data modules too), so which mark is which on your layout stays with you; marks over 10% of the frame need <code class="docutils literal notranslate"><span class="pre">max_side_share=</span></code>. On synthetic sheets at up to 15% corner perspective and blur ≤ 2 px, the worst centre error is 0.13 px (<a class="reference external" href="https://github.com/thorwhalen/inkmap/blob/HEAD/docs/validation.md#square-registration-marks" rel="nofollow noopener"><span class="xref myst">validation</span><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a>).</p>
 </section>
 <section id="plain-patches">
 <h2>Plain patches<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#plain-patches" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#plain-patches'">¶</a></h2>
@@ -373,7 +373,7 @@ barcode defect the evaluation caught and forced a fix for (round-trip 5% → 48%
 </span><span id="line-8"><span class="n">inkmap</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">photo</span><span class="p">,</span> <span class="n">ink</span><span class="p">)</span>                        <span class="c1"># patch vs the substrate round it</span>
 </span></code></pre></div>
 </div>
-<p>The patch is grown from the seed’s CIELAB colour and its sides fitted to the colour edge, so a pale patch on white paper is placed as well as a dark one. The verdict refuses a patch that leaked into the paper, is cut by the frame, or has no paper round it; see <a class="reference internal" href="#docs/validation.md#plain-patches"><span class="xref myst">validation</span></a>. On flash bursts, seed on an unlit frame: under flash a pale patch clips to white.</p>
+<p>The patch is grown from the seed’s CIELAB colour and its sides fitted to the colour edge, so a pale patch on white paper is placed as well as a dark one. The verdict refuses a patch that leaked into the paper, is cut by the frame, or has no paper round it; see <a class="reference external" href="https://github.com/thorwhalen/inkmap/blob/HEAD/docs/validation.md#plain-patches" rel="nofollow noopener"><span class="xref myst">validation</span><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a>. On flash bursts, seed on an unlit frame: under flash a pale patch clips to white.</p>
 </section>
 <section id="extending-it">
 <h2>Extending it<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#extending-it" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#extending-it'">¶</a></h2>
@@ -387,7 +387,7 @@ margin, saturation levels — as documented constants rather than inline magic n
 <section id="skills-for-ai-agents">
 <h2>Skills for AI agents<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#skills-for-ai-agents" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#skills-for-ai-agents'">¶</a></h2>
 <p>If you drive inkmap from an agent, the shipped skill
-<a class="reference internal" href="#inkmap/data/skills/inkmap-usage/SKILL.md"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">inkmap-usage</span></code></span></a> is the short version of
+<a class="reference external" href="https://github.com/thorwhalen/inkmap/blob/HEAD/inkmap/data/skills/inkmap-usage/SKILL.md" rel="nofollow noopener"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">inkmap-usage</span></code></span><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a> is the short version of
 everything that is easy to get wrong: choosing a model, the corner-order trap, which of
 the three 0–1 channels to use for what, and gating on measurability. Install it with
 <a class="reference external" href="https://github.com/thorwhalen/skill" rel="nofollow noopener"><code class="docutils literal notranslate"><span class="pre">skill</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a>, or just read it.</p>
@@ -444,7 +444,7 @@ Pillow only for <code class="docutils literal notranslate"><span class="pre">Gly
 
 </section>
 </section>
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-11-22 12:51 UTC from <a href="https://github.com/thorwhalen/inkmap/commit/c9a956bec0a5fd31e0b2e4e8a37f18cf4cfc9853">c9a956b</a> (main) · inkmap 0.1.9 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 21:44 UTC from <a href="https://github.com/thorwhalen/inkmap/commit/b61ebbba0ea4964c2e3c6d0bb96fbca2a7843ad1">b61ebbb</a> (main) · inkmap 0.1.10 · <a href="about-this-build.html">about this build</a></p>
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>
@@ -476,7 +476,7 @@ Pillow only for <code class="docutils literal notranslate"><span class="pre">Gly
 </div>
 </footer>
 </div>
-<script src="_static/documentation_options.js?v=8618f531"></script>
+<script src="_static/documentation_options.js?v=bafade30"></script>
 <script src="_static/doctools.js?v=fd6eb6e6"></script>
 <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="_static/clipboard.min.js?v=a7894cd8"></script>

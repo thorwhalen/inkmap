@@ -40,7 +40,7 @@ BGR colours per region. Foreground warm, background cool, margin neutral.
 * **Return type:**
   `ndarray`
 
-### inkmap.viz.overlay(image, ink_map, , alpha=0.45, draw_quad=True, draw_grid=False)
+### inkmap.viz.overlay(image, ink_map, `*`, alpha=0.45, draw_quad=True, draw_grid=False)
 
 Blend the region map over the original image.
 
@@ -51,7 +51,7 @@ downstream number is wrong no matter how clean the mask looks.
 * **Return type:**
   `ndarray`
 
-### inkmap.viz.panel(image, ink_map, , crop=True)
+### inkmap.viz.panel(image, ink_map, `*`, crop=True)
 
 Four-pane contact sheet: original | overlay | coverage | measurement weight.
 

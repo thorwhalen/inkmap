@@ -67,7 +67,7 @@ a 120 MB download.
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### inkmap.corpus.fetch(, kind=None, limit=None, dest=None, pace=1.1, attempts=5)
+### inkmap.corpus.fetch(`*`, kind=None, limit=None, dest=None, pace=1.1, attempts=5)
 
 Download the corpus (skipping anything already cached) and return local paths.
 
@@ -78,7 +78,7 @@ several minutes; it is incremental, so interrupting and re-running is safe.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)]
 
-### inkmap.corpus.items(, kind=None, dest=None)
+### inkmap.corpus.items(`*`, kind=None, dest=None)
 
 Yield `(path, record)` for every cached corpus image, optionally by kind.
 

@@ -2,7 +2,6 @@
 
 > Per-pixel foreground coverage for photographed marks -- QR, barcodes, text, any shape you can model
 
-
 ## Pages in this subsection
 
 - [inkmap](inkmap.html.md): inkmap – per-pixel foreground coverage for photographed marks.
@@ -12,7 +11,7 @@
 - [inkmap.locate.patch](inkmap.locate.patch.html.md): Locate a plain printed patch – a uniform colour rectangle – and the substrate round it.
 - [inkmap.locate.qr](inkmap.locate.qr.html.md): Locating QR symbols: a cascade of interchangeable strategies.
 - [inkmap.models](inkmap.models.html.md): Shape models: what the foreground is expected to look like.
-- [inkmap.models.base](inkmap.models.base.html.md): What a &#42;model&#42; is, and how it becomes pixels.
+- [inkmap.models.base](inkmap.models.base.html.md): What a model is, and how it becomes pixels.
 - [inkmap.models.freeform](inkmap.models.freeform.html.md): Models for shapes that are not on a grid: rasters, polygons, and text.
 - [inkmap.models.grid](inkmap.models.grid.html.md): Models whose foreground is defined on a regular grid: QR symbols and barcodes.
 - [inkmap.geometry](inkmap.geometry.html.md): Model space &lt;-&gt; image space: transforms, and refining them against the photograph.

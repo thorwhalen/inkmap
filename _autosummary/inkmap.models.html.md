@@ -70,7 +70,7 @@ those set the scale would declare every image unmeasurable.
 
 Cached: it costs a render, and the answer cannot change for an immutable model.
 
-#### render(scale=8.0, , supersample=4)
+#### render(scale=8.0, `*`, supersample=4)
 
 Rasterise the model at `scale` pixels per model unit.
 
@@ -185,7 +185,7 @@ Foreground given as an image: a logo, a scan, a pre-rendered glyph.
 anti-aliased source keeps its soft edges. Model space is `(width, height)` in
 raster cells.
 
-### inkmap.models.render_model(model, scale=8.0, , supersample=4)
+### inkmap.models.render_model(model, scale=8.0, `*`, supersample=4)
 
 Rasterise any model to a float `[0, 1]` array at `scale` px per model unit.
 

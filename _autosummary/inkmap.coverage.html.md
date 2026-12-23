@@ -45,7 +45,7 @@ is why the two routes disagree.
 | [`region_map`](#inkmap.coverage.region_map)(placement, coverage, \*[, ...])        | Four-way `Region` label array from a coverage map and a placement.            |
 | [`estimate_blur_sigma`](#inkmap.coverage.estimate_blur_sigma)(gray, placement)              | Estimate imaging blur sigma, in pixels, from the mark's own edges.            |
 
-### inkmap.coverage.confidence(gray, placement, coverage, , polarity=Polarity.FOREGROUND_IS_DARK)
+### inkmap.coverage.confidence(gray, placement, coverage, `*`, polarity=Polarity.FOREGROUND_IS_DARK)
 
 How much to trust the coverage value at each pixel, in `[0, 1]`.
 
@@ -61,7 +61,7 @@ Distinct from coverage. Three things erode it, combined multiplicatively:
 * **Return type:**
   `ndarray`
 
-### inkmap.coverage.coverage_map(model, transform, image_shape, , samples=8)
+### inkmap.coverage.coverage_map(model, transform, image_shape, `*`, samples=8)
 
 Area fraction of each pixel covered by the model’s foreground, in `[0, 1]`.
 
@@ -92,7 +92,7 @@ the measurement margin from noise.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### inkmap.coverage.measurement_weight(coverage, , blur_sigma=None, radius=None, inside=None, kind='foreground', sigmas=2.0)
+### inkmap.coverage.measurement_weight(coverage, `*`, blur_sigma=None, radius=None, inside=None, kind='foreground', sigmas=2.0)
 
 Blur-aware weight in `[0, 1]`: how safe each pixel is to *measure*.
 
@@ -112,7 +112,7 @@ which the radius is `sigmas * blur_sigma`.
 * **Return type:**
   `ndarray`
 
-### inkmap.coverage.observed_coverage(gray, placement, , polarity=Polarity.FOREGROUND_IS_DARK, yule_nielsen_n=1.0, percentile=5.0)
+### inkmap.coverage.observed_coverage(gray, placement, `*`, polarity=Polarity.FOREGROUND_IS_DARK, yule_nielsen_n=1.0, percentile=5.0)
 
 Apparent coverage read from the photograph itself (Murray-Davies).
 
@@ -132,7 +132,7 @@ for [`coverage_map()`](#inkmap.coverage.coverage_map).
 * **Return type:**
   `ndarray`
 
-### inkmap.coverage.region_map(placement, coverage, , threshold=0.5, margin_units=4.0)
+### inkmap.coverage.region_map(placement, coverage, `*`, threshold=0.5, margin_units=4.0)
 
 Four-way `Region` label array from a coverage map and a placement.
 

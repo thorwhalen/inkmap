@@ -2,8 +2,8 @@
 
 What a *model* is, and how it becomes pixels.
 
-A model answers one question: \*\*given a point in the mark’s own coordinate system, is
-that point foreground?\*\* Everything else in this package – locating, refining,
+A model answers one question: **given a point in the mark’s own coordinate system, is
+that point foreground?** Everything else in this package – locating, refining,
 rasterising, measuring – is written against that one question, which is why the same
 machinery serves QR symbols, barcodes, printed letters and any shape a user supplies.
 
@@ -54,7 +54,7 @@ those set the scale would declare every image unmeasurable.
 
 Cached: it costs a render, and the answer cannot change for an immutable model.
 
-#### render(scale=8.0, , supersample=4)
+#### render(scale=8.0, `*`, supersample=4)
 
 Rasterise the model at `scale` pixels per model unit.
 
@@ -106,7 +106,7 @@ Must be vectorised: it is called with millions of points.
 * **Return type:**
   `ndarray`
 
-### inkmap.models.base.render_model(model, scale=8.0, , supersample=4)
+### inkmap.models.base.render_model(model, scale=8.0, `*`, supersample=4)
 
 Rasterise any model to a float `[0, 1]` array at `scale` px per model unit.
 

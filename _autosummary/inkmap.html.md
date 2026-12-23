@@ -97,7 +97,7 @@ under foreground. It is not an optical/reflectance-derived coverage (which later
 light scattering in the substrate inflates – the Murray-Davies/Yule-Nielsen
 effect), and it is not a probability. See [`confidence()`](#inkmap.confidence) for that.
 
-#### background_mask(, threshold=0.5)
+#### background_mask(`*`, threshold=0.5)
 
 Bare-substrate pixels within the mark’s footprint (not the margin).
 
@@ -113,7 +113,7 @@ the modelled shape and the photograph do not correspond.
 
 (H, W) float32 in [0, 1]. Zero outside the mark.
 
-#### foreground_mask(, threshold=0.5)
+#### foreground_mask(`*`, threshold=0.5)
 
 Boolean foreground mask by thresholding coverage. Fine for display and
 labelling; for anything photometric use [`inkmap.measurement_mask()`](#inkmap.measurement_mask)
@@ -122,7 +122,7 @@ instead, which accounts for blur.
 * **Return type:**
   `ndarray`
 
-#### inside_mask(, margin=False)
+#### inside_mask(`*`, margin=False)
 
 Every pixel within the mark’s footprint. With `margin=True`, include the
 clear surround as well.
@@ -391,7 +391,7 @@ inf
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### inkmap.confidence(gray, placement, coverage, , polarity=Polarity.FOREGROUND_IS_DARK)
+### inkmap.confidence(gray, placement, coverage, `*`, polarity=Polarity.FOREGROUND_IS_DARK)
 
 How much to trust the coverage value at each pixel, in `[0, 1]`.
 
@@ -407,7 +407,7 @@ Distinct from coverage. Three things erode it, combined multiplicatively:
 * **Return type:**
   `ndarray`
 
-### inkmap.coverage_map(model, transform, image_shape, , samples=8)
+### inkmap.coverage_map(model, transform, image_shape, `*`, samples=8)
 
 Area fraction of each pixel covered by the model’s foreground, in `[0, 1]`.
 
@@ -430,7 +430,7 @@ The largest mark in `image`, or `None`. See [`find_all()`](#inkmap.find_all).
 * **Return type:**
   [`InkMap`](inkmap.types.html.md#inkmap.types.InkMap) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### inkmap.find_all(image, , model=None, quad=None, locators=('qr_zxing', 'qr_aruco', 'qr_opencv', 'barcode_zxing'), locate_scale=None, \*\*kwargs)
+### inkmap.find_all(image, `*`, model=None, quad=None, locators=('qr_zxing', 'qr_aruco', 'qr_opencv', 'barcode_zxing'), locate_scale=None, \*\*kwargs)
 
 Find every mark in `image` and compute its foreground coverage.
 
@@ -457,7 +457,7 @@ resolution. `None` (default) locates at full resolution. See
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`InkMap`](inkmap.types.html.md#inkmap.types.InkMap)]
 
-### inkmap.find_square_marks(gray, , min_side_px=8.0, max_side_share=0.1, polarity=Polarity.FOREGROUND_IS_DARK, dark_share=0.72, min_contrast=6.0, local_window_share=0.12)
+### inkmap.find_square_marks(gray, `*`, min_side_px=8.0, max_side_share=0.1, polarity=Polarity.FOREGROUND_IS_DARK, dark_share=0.72, min_contrast=6.0, local_window_share=0.12)
 
 Every solid or nested square mark in `gray` (2-D, 0-255 scale), largest first.
 
@@ -490,7 +490,7 @@ foreground”.
 * **Return type:**
   `ndarray`
 
-### inkmap.locate_patch(image, , seed='centre', seed_share=0.04, min_delta_e=4.0, max_delta_e=25.0, edge_margin_share=0.08, ring_share=(0.02, 0.06), min_area_share=0.01, min_rectangularity=0.85, min_substrate_px=50, min_substrate_lift=1.0, max_substrate_chroma=15.0, min_side_share=0.15, min_edge_step=3.0)
+### inkmap.locate_patch(image, `*`, seed='centre', seed_share=0.04, min_delta_e=4.0, max_delta_e=25.0, edge_margin_share=0.08, ring_share=(0.02, 0.06), min_area_share=0.01, min_rectangularity=0.85, min_substrate_px=50, min_substrate_lift=1.0, max_substrate_chroma=15.0, min_side_share=0.15, min_edge_step=3.0)
 
 The uniform patch at `seed`, and the ring of substrate just outside it.
 
@@ -515,7 +515,7 @@ threshold.
 * **Return type:**
   [`PatchRegions`](inkmap.locate.patch.html.md#inkmap.locate.patch.PatchRegions)
 
-### inkmap.measurability(ink_map, , min_pixels=50)
+### inkmap.measurability(ink_map, `*`, min_pixels=50)
 
 Judge whether a foreground/background measurement can be trusted here.
 
@@ -525,13 +525,14 @@ up front and attached to every [`Measurement`](#inkmap.Measurement).
 * **Return type:**
   [`Measurability`](inkmap.photometry.html.md#inkmap.photometry.Measurability)
 
-### inkmap.measure(image, ink_map, , linearize=True, flatten=False, margin=None, robust=True)
+### inkmap.measure(image, ink_map, `*`, linearize=True, flatten=False, margin=None, robust=True)
 
 Aggregate `image` over the safe foreground and background pixels of `ink_map`.
 
-`image` need not be the one the mark was located in: any frame registered to it
-works, which is the usual way to measure a different exposure, channel or modality
-using geometry established once on the sharpest frame.
+`image` is a path or an array (a float one with `linearize=False`). It need not
+be the one the mark was located in: any frame registered to it works, which is the
+usual way to measure a different exposure, channel or modality using geometry
+established once on the sharpest frame.
 
 `linearize` undoes sRGB encoding first – leave it on for anything from a normal
 camera pipeline, off for already-linear data. `flatten` divides out a fitted
@@ -542,7 +543,7 @@ diagnostic.
 * **Return type:**
   [`Measurement`](inkmap.photometry.html.md#inkmap.photometry.Measurement)
 
-### inkmap.measurement_mask(ink_map, , kind='foreground', purity=0.999, margin=None)
+### inkmap.measurement_mask(ink_map, `*`, kind='foreground', purity=0.999, margin=None)
 
 Pixels safe to measure: geometrically pure, then eroded clear of edges.
 
@@ -556,7 +557,7 @@ display and for anything that only needs a label.
 * **Return type:**
   `ndarray`
 
-### inkmap.measurement_weight(coverage, , blur_sigma=None, radius=None, inside=None, kind='foreground', sigmas=2.0)
+### inkmap.measurement_weight(coverage, `*`, blur_sigma=None, radius=None, inside=None, kind='foreground', sigmas=2.0)
 
 Blur-aware weight in `[0, 1]`: how safe each pixel is to *measure*.
 
@@ -576,7 +577,7 @@ which the radius is `sigmas * blur_sigma`.
 * **Return type:**
   `ndarray`
 
-### inkmap.observed_coverage(gray, placement, , polarity=Polarity.FOREGROUND_IS_DARK, yule_nielsen_n=1.0, percentile=5.0)
+### inkmap.observed_coverage(gray, placement, `*`, polarity=Polarity.FOREGROUND_IS_DARK, yule_nielsen_n=1.0, percentile=5.0)
 
 Apparent coverage read from the photograph itself (Murray-Davies).
 
@@ -596,7 +597,7 @@ for [`coverage_map()`](#inkmap.coverage_map).
 * **Return type:**
   `ndarray`
 
-### inkmap.place(model, quad, , inclusive_pixel_corners=False, locator='manual', \*\*metadata)
+### inkmap.place(model, quad, `*`, inclusive_pixel_corners=False, locator='manual', \*\*metadata)
 
 Place a model at a known quadrilateral – the universal escape hatch.
 

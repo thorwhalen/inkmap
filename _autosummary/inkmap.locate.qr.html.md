@@ -56,7 +56,7 @@ boundary (spanning exactly `N * scale`), not inclusive pixel indices.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Placement`](inkmap.types.html.md#inkmap.types.Placement)]
 
-### inkmap.locate.qr.sample_matrix(gray, transform, n, , window=3)
+### inkmap.locate.qr.sample_matrix(gray, transform, n, `*`, window=3)
 
 Read the module matrix off the image at the grid intersections.
 

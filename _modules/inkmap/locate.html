@@ -497,61 +497,80 @@
 </span><span id="line-312">        <span class="n">first_hit</span><span class="o">=</span><span class="n">first_hit</span><span class="p">,</span>
 </span><span id="line-313">    <span class="p">)</span>
 </span><span id="line-314">    <span class="n">shift</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">x0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">y0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
-</span><span id="line-315">    <span class="n">same_mark</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="line-316">        <span class="n">candidate</span>
-</span><span id="line-317">        <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="p">(</span><span class="n">_mapped</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">shift</span><span class="p">,</span> <span class="n">locate_scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">found</span><span class="p">)</span>
-</span><span id="line-318">        <span class="k">if</span> <span class="n">_duplicate</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="p">[</span><span class="n">placement</span><span class="p">])</span>
-</span><span id="line-319">    <span class="p">]</span>
-</span><span id="line-320">    <span class="k">if</span> <span class="ow">not</span> <span class="n">same_mark</span><span class="p">:</span>
-</span><span id="line-321">        <span class="k">return</span> <span class="kc">None</span>
-</span><span id="line-322">    <span class="n">centre</span> <span class="o">=</span> <span class="n">placement</span><span class="o">.</span><span class="n">quad</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-</span><span id="line-323">    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span>
-</span><span id="line-324">        <span class="n">same_mark</span><span class="p">,</span>
-</span><span id="line-325">        <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="p">(</span>
-</span><span id="line-326">            <span class="n">c</span><span class="o">.</span><span class="n">payload</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="line-327">            <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">quad</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="n">centre</span><span class="p">)),</span>
-</span><span id="line-328">        <span class="p">),</span>
-</span><span id="line-329">    <span class="p">)</span>
-</span><span id="line-330">
-</span><span id="line-331">
-</span><span id="line-332"><span class="k">def</span><span class="w"> </span><span class="nf">_duplicate</span><span class="p">(</span><span class="n">candidate</span><span class="p">:</span> <span class="n">Placement</span><span class="p">,</span> <span class="n">existing</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Placement</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-</span><span id="line-333"><span class="w">    </span><span class="sd">"""Two placements are the same mark if their centres are within half a span."""</span>
-</span><span id="line-334">    <span class="n">c</span> <span class="o">=</span> <span class="n">candidate</span><span class="o">.</span><span class="n">quad</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-</span><span id="line-335">    <span class="n">span</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">candidate</span><span class="o">.</span><span class="n">quad</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">candidate</span><span class="o">.</span><span class="n">quad</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
-</span><span id="line-336">    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span>
-</span><span id="line-337">        <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">quad</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="n">c</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">span</span> <span class="o">*</span> <span class="mf">0.5</span>
-</span><span id="line-338">        <span class="k">for</span> <span class="n">other</span> <span class="ow">in</span> <span class="n">existing</span>
-</span><span id="line-339">    <span class="p">)</span>
-</span><span id="line-340">
-</span><span id="line-341">
-</span><span id="line-342"><span class="k">class</span><span class="w"> </span><span class="nc">_CallableModule</span><span class="p">(</span><span class="n">types</span><span class="o">.</span><span class="n">ModuleType</span><span class="p">):</span>
-</span><span id="line-343"><span class="w">    </span><span class="sd">"""This package, callable as :func:`locate` -- so ``inkmap.locate`` is both.</span>
+</span><span id="line-315">
+</span><span id="line-316">    <span class="k">def</span><span class="w"> </span><span class="nf">_is_same_mark</span><span class="p">(</span><span class="n">candidate</span><span class="p">):</span>
+</span><span id="line-317">        <span class="c1"># Of one locator, either way round is enough: a coarse barcode quad may cover a</span>
+</span><span id="line-318">        <span class="c1"># strip of the bars only, off the centre of the full one. Of two locators, it may</span>
+</span><span id="line-319">        <span class="c1"># be a code on a card.</span>
+</span><span id="line-320">        <span class="k">return</span> <span class="n">_duplicate</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="p">[</span><span class="n">placement</span><span class="p">])</span> <span class="ow">or</span> <span class="p">(</span>
+</span><span id="line-321">            <span class="n">candidate</span><span class="o">.</span><span class="n">locator</span> <span class="o">==</span> <span class="n">placement</span><span class="o">.</span><span class="n">locator</span>
+</span><span id="line-322">            <span class="ow">and</span> <span class="p">(</span>
+</span><span id="line-323">                <span class="n">_holds_centre_of</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">placement</span><span class="p">)</span>
+</span><span id="line-324">                <span class="ow">or</span> <span class="n">_holds_centre_of</span><span class="p">(</span><span class="n">placement</span><span class="p">,</span> <span class="n">candidate</span><span class="p">)</span>
+</span><span id="line-325">            <span class="p">)</span>
+</span><span id="line-326">        <span class="p">)</span>
+</span><span id="line-327">
+</span><span id="line-328">    <span class="n">same_mark</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="line-329">        <span class="n">candidate</span>
+</span><span id="line-330">        <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="p">(</span><span class="n">_mapped</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">shift</span><span class="p">,</span> <span class="n">locate_scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">found</span><span class="p">)</span>
+</span><span id="line-331">        <span class="k">if</span> <span class="n">_is_same_mark</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+</span><span id="line-332">    <span class="p">]</span>
+</span><span id="line-333">    <span class="k">if</span> <span class="ow">not</span> <span class="n">same_mark</span><span class="p">:</span>
+</span><span id="line-334">        <span class="k">return</span> <span class="kc">None</span>
+</span><span id="line-335">    <span class="n">centre</span> <span class="o">=</span> <span class="n">placement</span><span class="o">.</span><span class="n">quad</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span><span id="line-336">    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span>
+</span><span id="line-337">        <span class="n">same_mark</span><span class="p">,</span>
+</span><span id="line-338">        <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="p">(</span>
+</span><span id="line-339">            <span class="n">c</span><span class="o">.</span><span class="n">payload</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="line-340">            <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">quad</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="n">centre</span><span class="p">)),</span>
+</span><span id="line-341">        <span class="p">),</span>
+</span><span id="line-342">    <span class="p">)</span>
+</span><span id="line-343">
 </span><span id="line-344">
-</span><span id="line-345"><span class="sd">    ``inkmap.locate(bgr, gray)`` has always called the cascade, and the package's</span>
-</span><span id="line-346"><span class="sd">    other names (``LOCATORS``, ``find_square_marks``, ``locate_patch``...) live on the</span>
-</span><span id="line-347"><span class="sd">    same name. A module that is also the function serves both spellings, where</span>
-</span><span id="line-348"><span class="sd">    re-exporting the function over the package (as the facade once did) broke</span>
-</span><span id="line-349"><span class="sd">    ``inkmap.locate.LOCATORS`` and ``import inkmap.locate.marks as m``.</span>
+</span><span id="line-345"><span class="k">def</span><span class="w"> </span><span class="nf">_holds_centre_of</span><span class="p">(</span><span class="n">placement</span><span class="p">:</span> <span class="n">Placement</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Placement</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="line-346"><span class="w">    </span><span class="sd">"""Whether the centre of ``other`` lies in the quad of ``placement``."""</span>
+</span><span id="line-347">    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="n">quad</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span><span id="line-348">    <span class="n">contour</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">placement</span><span class="o">.</span><span class="n">quad</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+</span><span id="line-349">    <span class="k">return</span> <span class="n">cv2</span><span class="o">.</span><span class="n">pointPolygonTest</span><span class="p">(</span><span class="n">contour</span><span class="p">,</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">y</span><span class="p">)),</span> <span class="kc">False</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">0</span>
 </span><span id="line-350">
-</span><span id="line-351"><span class="sd">    It is a module, so introspection describes the package (``help``, ``__doc__``,</span>
-</span><span id="line-352"><span class="sd">    ``__name__``), and static type checkers flag the call ("module not callable"):</span>
-</span><span id="line-353"><span class="sd">    in type-checked code, or wherever a real function object is needed, call</span>
-</span><span id="line-354"><span class="sd">    ``inkmap.locate.locate``. ``inspect.signature`` reports the function's signature.</span>
-</span><span id="line-355"><span class="sd">    """</span>
-</span><span id="line-356">
-</span><span id="line-357">    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-</span><span id="line-358">        <span class="k">return</span> <span class="n">locate</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span id="line-351">
+</span><span id="line-352"><span class="k">def</span><span class="w"> </span><span class="nf">_duplicate</span><span class="p">(</span><span class="n">candidate</span><span class="p">:</span> <span class="n">Placement</span><span class="p">,</span> <span class="n">existing</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Placement</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="line-353"><span class="w">    </span><span class="sd">"""Two placements are the same mark if the centre of each lies in the other's quad."""</span>
+</span><span id="line-354">
+</span><span id="line-355">    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span>
+</span><span id="line-356">        <span class="n">_holds_centre_of</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">other</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_holds_centre_of</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">candidate</span><span class="p">)</span>
+</span><span id="line-357">        <span class="k">for</span> <span class="n">other</span> <span class="ow">in</span> <span class="n">existing</span>
+</span><span id="line-358">    <span class="p">)</span>
 </span><span id="line-359">
-</span><span id="line-360">    <span class="k">def</span><span class="w"> </span><span class="nf">__reduce__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="line-361">        <span class="c1"># Pickles by name, as the function did, so ``inkmap.locate`` can still be</span>
-</span><span id="line-362">        <span class="c1"># handed to a process pool.</span>
-</span><span id="line-363">        <span class="k">return</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,)</span>
-</span><span id="line-364">
-</span><span id="line-365">
-</span><span id="line-366"><span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">[</span><span class="vm">__name__</span><span class="p">]</span><span class="o">.</span><span class="vm">__class__</span> <span class="o">=</span> <span class="n">_CallableModule</span>
-</span><span id="line-367"><span class="c1"># So inspect.signature(inkmap.locate) reports locate's own. (__signature__, not</span>
-</span><span id="line-368"><span class="c1"># __wrapped__: unwrapping the module would hand doc tools the function instead.)</span>
-</span><span id="line-369"><span class="n">__signature__</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">locate</span><span class="p">)</span>
+</span><span id="line-360">
+</span><span id="line-361"><span class="k">class</span><span class="w"> </span><span class="nc">_CallableModule</span><span class="p">(</span><span class="n">types</span><span class="o">.</span><span class="n">ModuleType</span><span class="p">):</span>
+</span><span id="line-362"><span class="w">    </span><span class="sd">"""This package, callable as :func:`locate` -- so ``inkmap.locate`` is both.</span>
+</span><span id="line-363">
+</span><span id="line-364"><span class="sd">    ``inkmap.locate(bgr, gray)`` has always called the cascade, and the package's</span>
+</span><span id="line-365"><span class="sd">    other names (``LOCATORS``, ``find_square_marks``, ``locate_patch``...) live on the</span>
+</span><span id="line-366"><span class="sd">    same name. A module that is also the function serves both spellings, where</span>
+</span><span id="line-367"><span class="sd">    re-exporting the function over the package (as the facade once did) broke</span>
+</span><span id="line-368"><span class="sd">    ``inkmap.locate.LOCATORS`` and ``import inkmap.locate.marks as m``.</span>
+</span><span id="line-369">
+</span><span id="line-370"><span class="sd">    It is a module, so introspection describes the package (``help``, ``__doc__``,</span>
+</span><span id="line-371"><span class="sd">    ``__name__``), and static type checkers flag the call ("module not callable"):</span>
+</span><span id="line-372"><span class="sd">    in type-checked code, or wherever a real function object is needed, call</span>
+</span><span id="line-373"><span class="sd">    ``inkmap.locate.locate``. ``inspect.signature`` reports the function's signature.</span>
+</span><span id="line-374"><span class="sd">    """</span>
+</span><span id="line-375">
+</span><span id="line-376">    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span id="line-377">        <span class="k">return</span> <span class="n">locate</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span id="line-378">
+</span><span id="line-379">    <span class="k">def</span><span class="w"> </span><span class="nf">__reduce__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="line-380">        <span class="c1"># Pickles by name, as the function did, so ``inkmap.locate`` can still be</span>
+</span><span id="line-381">        <span class="c1"># handed to a process pool.</span>
+</span><span id="line-382">        <span class="k">return</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,)</span>
+</span><span id="line-383">
+</span><span id="line-384">
+</span><span id="line-385"><span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">[</span><span class="vm">__name__</span><span class="p">]</span><span class="o">.</span><span class="vm">__class__</span> <span class="o">=</span> <span class="n">_CallableModule</span>
+</span><span id="line-386"><span class="c1"># So inspect.signature(inkmap.locate) reports locate's own. (__signature__, not</span>
+</span><span id="line-387"><span class="c1"># __wrapped__: unwrapping the module would hand doc tools the function instead.)</span>
+</span><span id="line-388"><span class="n">__signature__</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">locate</span><span class="p">)</span>
 </span></code></pre></div>
     </div></div>
           </main>
@@ -565,7 +584,7 @@
 </footer>
     </div>
     
-    <script src="../../_static/documentation_options.js?v=8618f531"></script>
+    <script src="../../_static/documentation_options.js?v=bafade30"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

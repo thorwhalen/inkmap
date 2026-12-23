@@ -25,7 +25,7 @@ Locate linear barcodes with zxing-cpp and model their bar pattern.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Placement`](inkmap.types.html.md#inkmap.types.Placement)]
 
-### inkmap.locate.barcode.profile_to_bars(profile, , n_modules=None)
+### inkmap.locate.barcode.profile_to_bars(profile, `*`, n_modules=None)
 
 Quantise a 1-D profile into a bar pattern.
 

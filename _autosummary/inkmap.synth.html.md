@@ -80,7 +80,7 @@ works on a bare `pip install inkmap`, with no optional dependency.
 * **Return type:**
   `ndarray`
 
-### inkmap.synth.degrade(image, , blur=0.0, noise=0.0, gradient=0.0, glare=0.0, jpeg_quality=None, rng=None)
+### inkmap.synth.degrade(image, `*`, blur=0.0, noise=0.0, gradient=0.0, glare=0.0, jpeg_quality=None, rng=None)
 
 Apply a capture-order degradation chain to a float image, returning uint8.
 
@@ -117,7 +117,7 @@ array([1, 0, 1, 1, 1, 0, 1])
 * **Return type:**
   `ndarray`
 
-### inkmap.synth.qr_model(payload=None, , error='m')
+### inkmap.synth.qr_model(payload=None, `*`, error='m')
 
 A QR [`MatrixModel`](inkmap.models.html.md#inkmap.models.MatrixModel), from `payload` via segno.
 
@@ -128,7 +128,7 @@ short payloads, a different symbology with different module counts.
 * **Return type:**
   [`MatrixModel`](inkmap.models.grid.html.md#inkmap.models.grid.MatrixModel)
 
-### inkmap.synth.render(model=None, , size=800, pixels_per_unit=10.0, perspective=0.0, rotation=0.0, blur=0.0, noise=0.0, gradient=0.0, glare=0.0, jpeg_quality=None, samples=8, rng=None)
+### inkmap.synth.render(model=None, `*`, size=800, pixels_per_unit=10.0, perspective=0.0, rotation=0.0, blur=0.0, noise=0.0, gradient=0.0, glare=0.0, jpeg_quality=None, samples=8, rng=None)
 
 Render one synthetic photograph of `model` with exact ground-truth coverage.
 
@@ -141,7 +141,7 @@ fractional illumination falloff across the frame.
 * **Return type:**
   [`Scene`](#inkmap.synth.Scene)
 
-### inkmap.synth.render_patch(, size=(600, 800), patch_bgr=(60.0, 110.0, 200.0), paper_bgr=(232.0, 236.0, 238.0), background_bgr=(70.0, 80.0, 95.0), patch_size=(40.0, 24.0), paper_size=(100.0, 32.0), pixels_per_unit=6.0, centre=None, perspective=0.0, rotation=0.0, blur=0.0, noise=0.0, gradient=0.0, background_texture=0.0, supersample=8, rng=None)
+### inkmap.synth.render_patch(`*`, size=(600, 800), patch_bgr=(60.0, 110.0, 200.0), paper_bgr=(232.0, 236.0, 238.0), background_bgr=(70.0, 80.0, 95.0), patch_size=(40.0, 24.0), paper_size=(100.0, 32.0), pixels_per_unit=6.0, centre=None, perspective=0.0, rotation=0.0, blur=0.0, noise=0.0, gradient=0.0, background_texture=0.0, supersample=8, rng=None)
 
 Render a uniform colour patch centred on a paper strip, over a background.
 

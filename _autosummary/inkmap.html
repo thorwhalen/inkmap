@@ -746,9 +746,10 @@ up front and attached to every <a class="reference internal" href="#inkmap.Measu
 <dt class="sig sig-object py" id="inkmap.measure">
 <span class="sig-prename descclassname"><span class="pre">inkmap.</span></span><span class="sig-name descname"><span class="pre">measure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ink_map</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">linearize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flatten</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">robust</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/inkmap/photometry.html#measure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#inkmap.measure" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#inkmap.measure'">¶</a></dt>
 <dd><p>Aggregate <code class="docutils literal notranslate"><span class="pre">image</span></code> over the safe foreground and background pixels of <code class="docutils literal notranslate"><span class="pre">ink_map</span></code>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">image</span></code> need not be the one the mark was located in: any frame registered to it
-works, which is the usual way to measure a different exposure, channel or modality
-using geometry established once on the sharpest frame.</p>
+<p><code class="docutils literal notranslate"><span class="pre">image</span></code> is a path or an array (a float one with <code class="docutils literal notranslate"><span class="pre">linearize=False</span></code>). It need not
+be the one the mark was located in: any frame registered to it works, which is the
+usual way to measure a different exposure, channel or modality using geometry
+established once on the sharpest frame.</p>
 <p><code class="docutils literal notranslate"><span class="pre">linearize</span></code> undoes sRGB encoding first – leave it on for anything from a normal
 camera pipeline, off for already-linear data. <code class="docutils literal notranslate"><span class="pre">flatten</span></code> divides out a fitted
 illumination field. <code class="docutils literal notranslate"><span class="pre">robust</span></code> reports medians alongside means; on real photographs
@@ -987,7 +988,7 @@ arithmetic that claims to be about light.</p>
 </div>
 </footer>
 </div>
-<script src="../_static/documentation_options.js?v=8618f531"></script>
+<script src="../_static/documentation_options.js?v=bafade30"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

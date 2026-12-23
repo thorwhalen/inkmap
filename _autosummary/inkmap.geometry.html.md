@@ -46,7 +46,7 @@ modelling them – and this is where to do the same.
 * **Return type:**
   `ndarray`
 
-### inkmap.geometry.margin_quad(transform, model, , units=4.0)
+### inkmap.geometry.margin_quad(transform, model, `*`, units=4.0)
 
 Image-space quad of the model plus a clear margin of `units` model units.
 
@@ -72,7 +72,7 @@ Mean image pixels per model unit implied by a transform.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### inkmap.geometry.quad_to_transform(quad, model, , inclusive_pixel_corners=False)
+### inkmap.geometry.quad_to_transform(quad, model, `*`, inclusive_pixel_corners=False)
 
 Homography mapping model coordinates onto an image quad.
 
@@ -87,7 +87,7 @@ is then expanded half a pixel outward, removing a systematic one-pixel scale err
 * **Return type:**
   `ndarray`
 
-### inkmap.geometry.refine_transform(gray, model, transform, , iterations=200, eps=1e-07, blur_frac=0.25, min_correlation=0.5, margin_units=2.0)
+### inkmap.geometry.refine_transform(gray, model, transform, `*`, iterations=200, eps=1e-07, blur_frac=0.25, min_correlation=0.5, margin_units=2.0)
 
 Refine a model->image transform by ECC-aligning the rendered model.
 

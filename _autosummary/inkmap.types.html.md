@@ -39,7 +39,7 @@ under foreground. It is not an optical/reflectance-derived coverage (which later
 light scattering in the substrate inflates – the Murray-Davies/Yule-Nielsen
 effect), and it is not a probability. See `confidence()` for that.
 
-#### background_mask(, threshold=0.5)
+#### background_mask(`*`, threshold=0.5)
 
 Bare-substrate pixels within the mark’s footprint (not the margin).
 
@@ -55,7 +55,7 @@ the modelled shape and the photograph do not correspond.
 
 (H, W) float32 in [0, 1]. Zero outside the mark.
 
-#### foreground_mask(, threshold=0.5)
+#### foreground_mask(`*`, threshold=0.5)
 
 Boolean foreground mask by thresholding coverage. Fine for display and
 labelling; for anything photometric use [`inkmap.measurement_mask()`](inkmap.html.md#inkmap.measurement_mask)
@@ -64,7 +64,7 @@ instead, which accounts for blur.
 * **Return type:**
   `ndarray`
 
-#### inside_mask(, margin=False)
+#### inside_mask(`*`, margin=False)
 
 Every pixel within the mark’s footprint. With `margin=True`, include the
 clear surround as well.

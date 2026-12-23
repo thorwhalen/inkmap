@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-22T12:51:41Z",
+  "built_at": "2026-12-23T21:44:21Z",
   "package": {
     "name": "inkmap",
-    "version": "0.1.9",
+    "version": "0.1.10",
     "display_name": "inkmap",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "c9a956bec0a5fd31e0b2e4e8a37f18cf4cfc9853",
-    "short_commit": "c9a956b",
+    "commit": "b61ebbba0ea4964c2e3c6d0bb96fbca2a7843ad1",
+    "short_commit": "b61ebbb",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/inkmap",
-    "commit_url": "https://github.com/thorwhalen/inkmap/commit/c9a956bec0a5fd31e0b2e4e8a37f18cf4cfc9853",
+    "commit_url": "https://github.com/thorwhalen/inkmap/commit/b61ebbba0ea4964c2e3c6d0bb96fbca2a7843ad1",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/inkmap",
-    "sha": "c9a956bec0a5fd31e0b2e4e8a37f18cf4cfc9853",
+    "sha": "b61ebbba0ea4964c2e3c6d0bb96fbca2a7843ad1",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "45024260850",
-    "run_url": "https://github.com/thorwhalen/inkmap/actions/runs/45024260850",
+    "run_id": "51444659967",
+    "run_url": "https://github.com/thorwhalen/inkmap/actions/runs/51444659967",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,16 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.10",
+    "latest": "0.1.11",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/inkmap && cd inkmap\ngit checkout c9a956bec0a5fd31e0b2e4e8a37f18cf4cfc9853\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/inkmap && cd inkmap\ngit checkout b61ebbba0ea4964c2e3c6d0bb96fbca2a7843ad1\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.1.9) is behind the latest release on PyPI (0.1.10): `pip install inkmap` gives newer code than these docs describe."
+      "The documented version (0.1.10) is behind the latest release on PyPI (0.1.11): `pip install inkmap` gives newer code than these docs describe."
     ]
   }
 }
