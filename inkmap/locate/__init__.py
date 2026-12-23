@@ -312,6 +312,7 @@ def _retry_at_full_resolution(
         first_hit=first_hit,
     )
     shift = np.array([[1.0, 0.0, x0], [0.0, 1.0, y0], [0.0, 0.0, 1.0]])
+
     def _is_same_mark(candidate):
         # Of one locator, either way round is enough: a coarse barcode quad may cover a
         # strip of the bars only, off the centre of the full one. Of two locators, it may
