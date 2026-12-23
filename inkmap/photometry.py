@@ -280,10 +280,10 @@ def measure(
 ) -> Measurement:
     """Aggregate ``image`` over the safe foreground and background pixels of ``ink_map``.
 
-    ``image`` is a path, or an array, which may be grayscale and of any numeric type. It
-    need not be the one the mark was located in: any frame registered to it
-    works, which is the usual way to measure a different exposure, channel or modality
-    using geometry established once on the sharpest frame.
+    ``image`` is a path or an array (a float one with ``linearize=False``). It need not
+    be the one the mark was located in: any frame registered to it works, which is the
+    usual way to measure a different exposure, channel or modality using geometry
+    established once on the sharpest frame.
 
     ``linearize`` undoes sRGB encoding first -- leave it on for anything from a normal
     camera pipeline, off for already-linear data. ``flatten`` divides out a fitted
